@@ -1,15 +1,28 @@
 package mk.ukim.finki.wp.lab.model;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
+import jakarta.persistence.*;
+import lombok.*;
 
-@Data
-@AllArgsConstructor
+@Getter
+@Setter
+@NoArgsConstructor
+@Entity
 public class Registration {
 
-    private String workshopTitle;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
     private String participantName;
     private String participantEmail;
     private int numberOfSeats;
 
+    @ManyToOne
+    private Workshop workshop;
+
+    public Registration(Workshop workshop, String participantName, String participantEmail, int numberOfSeats) {
+        this.participantName = participantName;
+        this.participantEmail = participantEmail;
+        this.numberOfSeats = numberOfSeats;
+        this.workshop = workshop;
+    }
 }

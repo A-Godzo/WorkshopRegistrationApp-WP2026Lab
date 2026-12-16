@@ -5,7 +5,7 @@
     <title>Workshop Registration - Choose a Workshop</title>
     <style type="text/css">
         body {
-            width: 800px;
+            width: 900px;
             margin: auto;
             font-family: Arial, sans-serif;
         }
@@ -14,6 +14,23 @@
         }
         form {
             margin-top: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f0f0f0;
+        }
+        .inline-form {
+            display: inline;
+            margin: 0;
         }
         .workshop-option {
             margin: 10px 0;
@@ -34,12 +51,11 @@
     <h1>Welcome to our Workshop Registration App</h1>
 </header>
 <main>
-    <!-- Display the errorMessage here (only if it exists), using the "error" class -->
     <div th:if="${errorMessage != null}">
         <p th:text="${errorMessage}" class="error"></p>
     </div>
 
-    <form action="/" method="GET">
+    <form th:action="@{/workshops}" method="GET">
         <h2>Search workshops:</h2>
         <label>Title or category contains:</label>
         <input type="text" name="text">
@@ -48,20 +64,61 @@
         <input type="submit" value="Search">
     </form>
 
+    <form th:action="@{/workshops}" method="GET">
+        <h2>Filter by instructor:</h2>
+        <select name="instructorId">
+            <option value="">-- All instructors --</option>
+            <option th:each="i : ${instructors}"
+                    th:value="${i.id}"
+                    th:text="${i.name} + ' ' + ${i.surname}"
+                    th:selected="${selectedInstructorId != null and selectedInstructorId == i.id}">
+            </option>
+        </select>
+        <input type="submit" value="Filter">
+    </form>
+
+    <h2>Manage workshops:</h2>
+    <a th:href="@{/workshops/workshop-form}">Add new workshop</a>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Free seats</th>
+            <th>Instructor</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="ws : ${workshops}">
+            <td th:text="${ws.title}"></td>
+            <td th:text="${ws.category}"></td>
+            <td th:text="${ws.price}"></td>
+            <td th:text="${ws.capacity}"></td>
+            <td th:text="${ws.instructor.name} + ' ' + ${ws.instructor.surname}"></td>
+            <td>
+                <a th:href="@{/workshops/workshop-form/{id}(id=${ws.id})}">Edit</a>
+
+                <form class="inline-form" method="post"
+                      th:action="@{/workshops/delete/{id}(id=${ws.id})}">
+                    <input type="submit" value="Delete">
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(workshops)}">
+            <td colspan="6">No workshops found.</td>
+        </tr>
+        </tbody>
+    </table>
+
     <form action="/registration" method="POST">
         <h2>Choose a workshop:</h2>
-        <!-- Display a radio button for each workshop,
-             the value should be the workshop title
-             and the displayed text should be:
-             Title: <title>, Category: <category>, Price: <price> MKD, Free seats: <capacity>
-             Workshops with 0 free seats are shown, but their radio button is disabled -->
-
 
         <div th:each="ws: ${workshops}">
-
-            <input name="wShop" type="radio" th:disabled="${ws.getCapacity() == 0}" th:value="${ws.getTitle()}"></input>
-            <div  th:text="'Title:' +${ws.getTitle()}+', Category: ' +${ws.getCategory()}+', Price: '+${ws.getPrice()}+ 'MKD, Free seats: '+${ws.getCapacity()}"></div>
-
+            <input name="wShop" type="radio" th:disabled="${ws.capacity == 0}" th:value="${ws.title}">
+            <span th:text="'Title: ' + ${ws.title} + ', Category: ' + ${ws.category} + ', Price: ' + ${ws.price} + ' MKD, Free seats: ' + ${ws.capacity} + ', Instructor: ' + ${ws.instructor.name} + ' ' + ${ws.instructor.surname}"></span>
         </div>
 
         <h2>Enter your information:</h2>

@@ -44,11 +44,11 @@
         </tr>
         <tr>
             <td><b>Participant Name</b></td>
-            <td th:text="${name}"><!-- Display participant name --></td>
+            <td th:text="${registration.getParticipantName()}"><!-- Display participant name --></td>
         </tr>
         <tr>
             <td><b>Participant Email</b></td>
-            <td th:text="${email}"><!-- Display participant email --></td>
+            <td th:text="${registration.getParticipantEmail()}"><!-- Display participant email --></td>
         </tr>
         <tr>
             <td><b>Client IP Address</b></td>
@@ -60,11 +60,11 @@
         </tr>
         <tr>
             <td><b>Workshop</b></td>
-            <td th:text="${title}"><!-- Display workshop title --></td>
+            <td th:text="${registration.workshop.title}"><!-- Display workshop title --></td>
         </tr>
         <tr>
             <td><b>Number of seats</b></td>
-            <td th:text="${numSeats}"><!-- Display number of seats --></td>
+            <td th:text="${registration.getNumberOfSeats()}"><!-- Display number of seats --></td>
         </tr>
     </table>
     <p><a href="/">Back to workshops</a></p>

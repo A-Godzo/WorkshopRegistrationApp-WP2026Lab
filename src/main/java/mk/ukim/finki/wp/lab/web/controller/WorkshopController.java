@@ -1,8 +1,9 @@
 package mk.ukim.finki.wp.lab.web.controller;
 
-import mk.ukim.finki.wp.lab.model.Instructor;
+import mk.ukim.finki.wp.lab.model.Workshop;
 import mk.ukim.finki.wp.lab.service.InstructorService;
 import mk.ukim.finki.wp.lab.service.WorkshopService;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.Optional;
 
 @Controller
 public class WorkshopController {
@@ -24,22 +26,60 @@ public class WorkshopController {
         this.instructorService = instructorService;
     }
 
-    @GetMapping({"/workshops","/"})
+    @GetMapping("/")
+    public String home() {
+        return "redirect:/workshops";
+    }
+
+    @GetMapping("/workshops")
     public String getWorkshopsPage(@RequestParam(required = false) String text,
                                    @RequestParam(required = false) Double maxPrice,
                                    @RequestParam(required = false) String errorMessage,
+                                   @RequestParam(required = false) Long instructorId,
                                    Model model){
 
-        if(text == null && maxPrice == null){
-            model.addAttribute("workshops",workshopService.listAll());
 
-        }else {
+
+        if (text != null && text.isBlank()) {
+            text = null;
+        }
+
+        if (instructorId != null){
+            model.addAttribute("workshops", workshopService.findAllByInstructor(instructorId));
+        }
+        else if (text == null && maxPrice == null) {
+            model.addAttribute("workshops", workshopService.listAll());
+        } else {
             model.addAttribute("workshops", workshopService.search(text, maxPrice));
         }
 
-        model.addAttribute("errorMessage",errorMessage);
-        
-        return "listWorkshops.html";
+        model.addAttribute("instructors",instructorService.findAll());
+        model.addAttribute("selectedInstructorId", instructorId);
+
+        if (errorMessage != null && !errorMessage.isBlank()) {
+            model.addAttribute("errorMessage", errorMessage);
+        }
+
+        return "listWorkshops";
+    }
+
+    @GetMapping("/workshops/workshop-form")
+    public String getAddWorkshopPage(Model model) {
+        model.addAttribute("instructors", instructorService.findAll());
+        return "workshop-form";
+    }
+
+    @GetMapping("/workshops/workshop-form/{id}")
+    public String getEditWorkshopForm(@PathVariable Long id, Model model) {
+        Optional<Workshop> workshop = workshopService.findById(id);
+
+        if (workshop.isEmpty()) {
+            return "redirect:/workshops?errorMessage=WorkshopNotFound";
+        }
+
+        model.addAttribute("workshop", workshop.get());     // the object, not the Optional
+        model.addAttribute("instructors", instructorService.findAll());
+        return "workshop-form";
     }
 
     @PostMapping("/workshops/add")
@@ -51,22 +91,16 @@ public class WorkshopController {
 
 
         try{
-
             workshopService.create(title, category, price, capacity, instructorId);
-
         }catch (IllegalArgumentException e){
-
-            String message = URLEncoder.encode(e.getMessage(), StandardCharsets.UTF_8);
-
-            return "/workshops?errorMessage="+message;
+            return redirectWithError(e.getMessage());
         }
 
         return "redirect:/workshops";
     }
-    @GetMapping("/workshops/add")
-    public String addPage(Model model) {
-        model.addAttribute("instructors", instructorService.findAll());
-        return "workshop-form";
+
+    private String redirectWithError(String message) {
+        return "redirect:/workshops?errorMessage=" + URLEncoder.encode(message, StandardCharsets.UTF_8);
     }
 
     @PostMapping("/workshops/edit/{workshopId}")
@@ -77,35 +111,22 @@ public class WorkshopController {
                                @RequestParam Integer capacity,
                                @RequestParam Long instructorId){
         try{
-
-            workshopService.edit(workshopId,title,category,price,capacity,instructorId);
-
+            workshopService.update(workshopId,title,category,price,capacity,instructorId);
         }catch (IllegalArgumentException e){
-
-            String message = URLEncoder.encode(e.getMessage(), StandardCharsets.UTF_8);
-
-            return "/workshops?errorMessage="+message;
+            return redirectWithError(e.getMessage());
         }
-
         return "redirect:/workshops";
 
-    }
-
-    @GetMapping("/workshops/edit/{id}")
-    public String editPage(@PathVariable Long id, Model model) {
-        model.addAttribute("workshop", workshopService.findById(id));
-        model.addAttribute("instructors", instructorService.findAll());
-        return "workshop-form";
     }
 
     @PostMapping("/workshops/delete/{id}")
     public String deleteWorkshop(@PathVariable Long id){
-
-        workshopService.deleteById(id);
-
-
+        try {
+            workshopService.deleteById(id);
+        } catch (DataIntegrityViolationException e) {
+            return redirectWithError("Cannot delete a workshop that has registrations");
+        }
         return "redirect:/workshops";
     }
-
 
 }

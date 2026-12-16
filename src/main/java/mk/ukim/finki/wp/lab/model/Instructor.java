@@ -1,16 +1,30 @@
 package mk.ukim.finki.wp.lab.model;
-import lombok.AllArgsConstructor;
-import lombok.Data;
+import jakarta.persistence.*;
+import lombok.*;
 
-@Data
-@AllArgsConstructor
+import java.util.List;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@Entity
 public class Instructor {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
     private String surname;
     private String email;
     private String expertise;
 
+    @OneToMany(mappedBy = "instructor")
+    private List<Workshop> workshops;
 
+    public Instructor(String name, String surname, String email, String expertise) {
+        this.name = name;
+        this.surname = surname;
+        this.email = email;
+        this.expertise = expertise;
+    }
 }
