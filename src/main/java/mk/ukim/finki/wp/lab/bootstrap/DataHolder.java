@@ -33,9 +33,9 @@ public class DataHolder {
 
         if (this.instructorRepository.count() == 0){
 
-        instructorRepository.save(new Instructor( "John", "Smith", "john.smith@example.com", "Software Engineering"));
-        instructorRepository.save(new Instructor( "Emily", "Johnson", "emily.johnson@example.com", "Database Systems"));
-        instructorRepository.save(new Instructor( "Michael", "Brown", "michael.brown@example.com", "Artificial Intelligence"));
+        instructorRepository.save(new Instructor( "john.smith", "John", "Smith", "john.smith@example.com", "Software Engineering"));
+        instructorRepository.save(new Instructor( "emily.johnson","Emily", "Johnson", "emily.johnson@example.com", "Database Systems"));
+        instructorRepository.save(new Instructor( "michael.brown","Michael", "Brown", "michael.brown@example.com", "Artificial Intelligence"));
 
         }
 

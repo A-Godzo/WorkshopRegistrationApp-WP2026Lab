@@ -13,6 +13,8 @@ public class Instructor {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(unique = true)
+    private String username;
     private String name;
     private String surname;
     private String email;
@@ -21,7 +23,8 @@ public class Instructor {
     @OneToMany(mappedBy = "instructor")
     private List<Workshop> workshops;
 
-    public Instructor(String name, String surname, String email, String expertise) {
+    public Instructor(String username, String name, String surname, String email, String expertise) {
+        this.username=username;
         this.name = name;
         this.surname = surname;
         this.email = email;

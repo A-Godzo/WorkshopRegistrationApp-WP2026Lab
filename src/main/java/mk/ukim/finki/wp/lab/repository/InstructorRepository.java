@@ -7,6 +7,5 @@ import java.util.List;
 import java.util.Optional;
 
 public interface InstructorRepository extends JpaRepository<Instructor, Long> {
-//    List<Instructor> findAll();
-//    Optional<Instructor> findById(Long id);
+    Optional<Instructor> findByUsername(String username);
 }
