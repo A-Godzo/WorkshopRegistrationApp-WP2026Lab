@@ -9,4 +9,5 @@ public interface RegistrationService {
                           String participantEmail, int numberOfSeats, String username);
     List<Registration> findAllByUsername(String username);
     void cancel(Long registrationId, String username);
+    List<Registration> findAllByWorkshopId(Long workshopId);
 }

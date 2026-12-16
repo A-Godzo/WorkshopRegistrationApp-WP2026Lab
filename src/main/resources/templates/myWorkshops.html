@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="utf-8">
+    <title>My Registration</title>
+    <style type="text/css">
+        body {
+            width: 900px;
+            margin: auto;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        form {
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f0f0f0;
+        }
+
+        .inline-form {
+            display: inline;
+            margin: 0;
+        }
+
+        .workshop-option {
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .workshop-option:hover {
+            background-color: #f5f5f5;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+<main>
+    <h1>My Workshops</h1>
+    <a th:href="@{/workshops/workshop-form}">Add new workshop</a>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Free seats</th>
+            <th>Registrations</th>
+            <th>Reserved seats</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="ws : ${workshops}">
+            <td th:text="${ws.title}"></td>
+            <td th:text="${ws.category}"></td>
+            <td th:text="${ws.price}"></td>
+            <td th:text="${ws.capacity}"></td>
+            <td th:text="${registrationCounts[ws.id]}"></td>
+            <td th:text="${reservedSeatCounts[ws.id]}"></td>
+            <td>
+                <a th:href="@{/workshops/workshop-form/{id}(id=${ws.id})}">Edit</a>
+                <a th:href="@{/my-workshops/{id}/participants(id=${ws.id})}">
+                    Participants
+                </a>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(workshops)}">
+            <td colspan="7">You have no workshops.</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

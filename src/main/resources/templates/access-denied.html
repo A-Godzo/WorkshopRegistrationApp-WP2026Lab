@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Access denied</title>
+</head>
+<body>
+<h1>Access denied</h1>
+
+<p sec:authorize="isAuthenticated()">
+    You do not have access to this page, <span sec:authentication="name"></span>.
+</p>
+<p sec:authorize="!isAuthenticated()">
+    You do not have access to this page.
+</p>
+
+<a th:href="@{/workshops}">Back to workshops</a>
+</body>
+</html>

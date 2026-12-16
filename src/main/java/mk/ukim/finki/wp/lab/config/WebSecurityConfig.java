@@ -83,6 +83,7 @@ public class WebSecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/workshops").permitAll()
                         .anyRequest().authenticated()
                 )
+                .exceptionHandling(ex -> ex.accessDeniedPage("/access-denied"))
                 .formLogin(form -> form
                         .loginPage("/login")
                         .successHandler((request, response, authentication) -> {

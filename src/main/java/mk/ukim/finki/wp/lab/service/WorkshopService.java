@@ -1,6 +1,7 @@
 package mk.ukim.finki.wp.lab.service;
 
 import mk.ukim.finki.wp.lab.model.Workshop;
+import org.hibernate.dialect.sql.ast.SqlAstTranslatorWithOnDuplicateKeyUpdate;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
@@ -15,5 +16,6 @@ public interface WorkshopService {
     void deleteById(Long id);
     List<Workshop> findAllByInstructor(Long instructorId);
     boolean canEdit (Long workshopId, String username, boolean isAdmin);
+    List<Workshop> findAllByInstructor_Username(String username);
 
 }

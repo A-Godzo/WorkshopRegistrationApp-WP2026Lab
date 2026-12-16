@@ -78,4 +78,9 @@ public class RegistrationServiceImpl implements RegistrationService {
         registrationRepository.delete(registration);
 
     }
+
+    @Override
+    public List<Registration> findAllByWorkshopId(Long workshopId) {
+        return registrationRepository.findAllByWorkshop_Id(workshopId);
+    }
 }

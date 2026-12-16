@@ -104,4 +104,9 @@ public class WorkshopServiceImpl implements WorkshopService {
 
     }
 
+    @Override
+    public List<Workshop> findAllByInstructor_Username(String username) {
+        return workshopRepository.findAllByInstructor_Username(username);
+    }
+
 }
