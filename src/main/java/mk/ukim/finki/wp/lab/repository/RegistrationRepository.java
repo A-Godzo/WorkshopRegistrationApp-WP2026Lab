@@ -6,6 +6,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
 public interface RegistrationRepository extends JpaRepository<Registration, Long> {
-//    Registration save(Registration registration);
-//    List<Registration> findAll();
+    List<Registration> findAllByUsername(String username);
+    List<Registration> findAllByWorkshop_Id(Long workshopId);
+    boolean existsByUsernameAndWorkshop_Id(String username, Long workshopId);
+
 }

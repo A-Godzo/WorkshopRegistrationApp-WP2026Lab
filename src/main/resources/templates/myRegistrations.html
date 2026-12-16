@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="utf-8">
+    <title>My Registration</title>
+    <style type="text/css">
+        body {
+            width: 900px;
+            margin: auto;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        form {
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f0f0f0;
+        }
+
+        .inline-form {
+            display: inline;
+            margin: 0;
+        }
+
+        .workshop-option {
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .workshop-option:hover {
+            background-color: #f5f5f5;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+<table>
+    <thead>
+    <tr>
+        <th>Workshop Title</th>
+        <th>Instructor</th>
+        <th>Free seats</th>
+        <th>Total Price</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+        <tr th:each="reg : ${registrations}">
+            <td th:text="${reg.getWorkshop().getTitle()}"></td>
+            <td th:text="${reg.workshop.instructor.name + ' ' + reg.workshop.instructor.surname}"></td>
+            <td th:text="${reg.getNumberOfSeats()}"></td>
+            <td th:text="${reg.getNumberOfSeats() * reg.getWorkshop().getPrice()} "></td>
+
+            <td>
+                <form th:action="@{/my-registrations/{id}/cancel(id=${reg.id})}" method="post">
+                    <button type="submit">Cancel</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${registrations.isEmpty()}">
+            <td colspan="5"><h3>You have no registrations</h3></td>
+        </tr>
+    </tbody>
+</table>
+</body>
+</html>

@@ -30,7 +30,7 @@ public class RegistrationController {
                            HttpServletRequest request,
                            Model model) {
         try {
-            Registration registration = registrationService.register(wShop, participantName, participantEmail, numSeats);
+            Registration registration = registrationService.register(wShop, participantName, participantEmail, numSeats, request.getRemoteUser());
             model.addAttribute("registration", registration);
         } catch (IllegalArgumentException e) {
             String message = URLEncoder.encode(e.getMessage(), StandardCharsets.UTF_8);

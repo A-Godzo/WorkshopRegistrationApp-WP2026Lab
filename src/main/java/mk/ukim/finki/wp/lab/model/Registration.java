@@ -12,6 +12,7 @@ public class Registration {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    private String username;
     private String participantName;
     private String participantEmail;
     private int numberOfSeats;
@@ -19,7 +20,8 @@ public class Registration {
     @ManyToOne
     private Workshop workshop;
 
-    public Registration(Workshop workshop, String participantName, String participantEmail, int numberOfSeats) {
+    public Registration(String username, Workshop workshop, String participantName, String participantEmail, int numberOfSeats) {
+        this.username=username;
         this.participantName = participantName;
         this.participantEmail = participantEmail;
         this.numberOfSeats = numberOfSeats;

@@ -14,5 +14,6 @@ public interface WorkshopService {
     Workshop update(Long id, String title, String category, Double price, Integer capacity, Long instructorId);
     void deleteById(Long id);
     List<Workshop> findAllByInstructor(Long instructorId);
+    boolean canEdit (Long workshopId, String username, boolean isAdmin);
 
 }

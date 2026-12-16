@@ -8,6 +8,7 @@ import mk.ukim.finki.wp.lab.repository.RegistrationRepository;
 import mk.ukim.finki.wp.lab.repository.WorkshopRepository;
 import mk.ukim.finki.wp.lab.service.RegistrationService;
 import org.springframework.stereotype.Service;
+import java.util.List;
 
 @Service
 public class RegistrationServiceImpl implements RegistrationService {
@@ -24,7 +25,8 @@ public class RegistrationServiceImpl implements RegistrationService {
     @Override
     @Transactional
     public Registration register(String workshopTitle, String participantName,
-                                 String participantEmail, int numberOfSeats) {
+                                 String participantEmail, int numberOfSeats, String username) {
+
 
         if (workshopTitle == null || workshopTitle.isBlank() ||
                 participantName == null || participantName.isBlank() ||
@@ -36,6 +38,10 @@ public class RegistrationServiceImpl implements RegistrationService {
         Workshop workshop = workshopRepository.findByTitle(workshopTitle)
                 .orElseThrow(() -> new IllegalArgumentException("Workshop not found"));
 
+        if (registrationRepository.existsByUsernameAndWorkshop_Id(username,workshop.getId())){
+            throw new IllegalArgumentException("Already registered for this workshop.");
+        }
+
         if (workshop.getCapacity() < numberOfSeats) {
             throw new IllegalArgumentException("Not enough free seats");
         }
@@ -44,7 +50,32 @@ public class RegistrationServiceImpl implements RegistrationService {
         workshopRepository.save(workshop);
 
         return registrationRepository.save(
-                new Registration(workshop, participantName, participantEmail, numberOfSeats));
+                new Registration(username, workshop, participantName, participantEmail, numberOfSeats));
+
+    }
+
+    @Override
+    public List<Registration> findAllByUsername(String username) {
+        return registrationRepository.findAllByUsername(username);
+    }
+
+    @Override
+    @Transactional
+    public void cancel(Long registrationId, String username) {
+
+        Registration registration = registrationRepository.findById(registrationId)
+                .orElseThrow(() -> new IllegalArgumentException("Registration does not exist"));
+
+        if (username == null || !username.equals(registration.getUsername())) {
+            throw new org.springframework.security.access.AccessDeniedException(
+                    "Registration belongs to another user");
+        }
+
+        Workshop workshop = registration.getWorkshop();
+        workshop.setCapacity(workshop.getCapacity() + registration.getNumberOfSeats());
+        workshopRepository.save(workshop);
+
+        registrationRepository.delete(registration);
 
     }
 }

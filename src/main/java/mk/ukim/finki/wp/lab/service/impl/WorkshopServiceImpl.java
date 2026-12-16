@@ -92,4 +92,16 @@ public class WorkshopServiceImpl implements WorkshopService {
         return workshopRepository.findAllByInstructor_Id(instructorId);
     }
 
+    @Override
+    public boolean canEdit(Long workshopId, String username, boolean isAdmin) {
+
+        if (isAdmin) return true;
+
+        return username != null && workshopRepository.findById(workshopId)
+                .map(workshop -> workshop.getInstructor() != null
+                        && username.equals(workshop.getInstructor().getUsername()))
+                .orElse(false);
+
+    }
+
 }

@@ -41,7 +41,7 @@ public class RegistrationServlet extends HttpServlet {
         int numSeats = Integer.parseInt(req.getParameter("numSeats"));
 
         try {
-            registrationService.register(title,name,email,numSeats);
+            registrationService.register(title,name,email,numSeats, req.getRemoteUser());
         } catch (IllegalArgumentException e){
 
             String message = URLEncoder.encode(e.getMessage(), StandardCharsets.UTF_8);

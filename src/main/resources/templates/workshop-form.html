@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -57,13 +57,18 @@
 
                 <div class="mb-3">
                     <label for="instructorId" class="form-label">Instructor</label>
-                    <select class="form-select" id="instructorId" name="instructorId" required>
-                        <option th:each="i : ${instructors}"
-                                th:value="${i.id}"
-                                th:text="${i.name} + ' ' + ${i.surname}"
-                                th:selected="${workshop != null and workshop.instructor != null and workshop.instructor.id == i.id}">
-                        </option>
-                    </select>
+                    <div sec:authorize="hasRole('ADMIN')">
+                        <select class="form-select" id="instructorId" name="instructorId" required>
+                            <option th:each="i : ${instructors}"
+                                    th:value="${i.id}"
+                                    th:text="${i.name} + ' ' + ${i.surname}"
+                                    th:selected="${workshop != null and workshop.instructor != null and workshop.instructor.id == i.id}">
+                            </option>
+                        </select>
+                    </div>
+                    <div sec:authorize="hasRole('INSTRUCTOR')">
+                        <p th:text="${currentInstructor.name} + ' ' + ${currentInstructor.surname}"></p>
+                    </div>
                 </div>
 
                 <button type="submit" class="btn btn-primary">Submit</button>
