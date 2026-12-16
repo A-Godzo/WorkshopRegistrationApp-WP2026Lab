@@ -78,8 +78,8 @@ public class WebSecurityConfig {
                                 "/h2","/h2/**","/servlet/**"
                         ).hasRole("ADMIN")
 
-                        .requestMatchers("/registration","/my-registrations/**").hasRole("USER")
-                        .requestMatchers("/my-workshops/**").hasRole("INSTRUCTOR")
+                        .requestMatchers("/registration","/my-registrations/**","/my-registrations").hasRole("USER")
+                        .requestMatchers("/my-workshops/**","/my-workshops").hasRole("INSTRUCTOR")
                         .requestMatchers(HttpMethod.GET, "/workshops").permitAll()
                         .anyRequest().authenticated()
                 )

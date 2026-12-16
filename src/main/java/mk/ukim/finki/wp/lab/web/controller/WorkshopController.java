@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import jakarta.servlet.http.HttpServletRequest;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -36,6 +37,7 @@ public class WorkshopController {
                                    @RequestParam(required = false) Double maxPrice,
                                    @RequestParam(required = false) String errorMessage,
                                    @RequestParam(required = false) Long instructorId,
+                                   HttpServletRequest request,
                                    Model model){
 
 
@@ -59,6 +61,8 @@ public class WorkshopController {
         if (errorMessage != null && !errorMessage.isBlank()) {
             model.addAttribute("errorMessage", errorMessage);
         }
+
+        model.addAttribute("currentUsername",request.getRemoteUser());
 
         return "listWorkshops";
     }
